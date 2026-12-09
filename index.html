@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Campus Event Manager - university events, registrations and JavaScript practical exercises.">
+<title>Campus Event Manager</title>
+<style>
+:root{--navy:#14213d;--blue:#3157d5;--cyan:#eaf0ff;--ink:#172033;--muted:#667085;--bg:#f5f7fb;--line:#e6eaf1;--green:#16845b;--red:#c43d4b;--white:#fff;--shadow:0 12px 35px rgba(20,33,61,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#14213d,#253f83);color:#fff;padding:22px max(5vw,24px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:44px;height:44px;border-radius:13px;background:#fff;color:var(--blue);display:grid;place-items:center;font-size:23px;font-weight:900}.brand h1{font-size:20px;margin:0}.brand p{margin:2px 0 0;color:#dbe4ff;font-size:12px}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:#eaf0ff;text-decoration:none;padding:8px 12px;border-radius:9px;font-size:13px}nav a:hover{background:#ffffff20}
+main{max-width:1180px;margin:30px auto;padding:0 22px}.hero{background:linear-gradient(115deg,#fff,#edf2ff);border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:var(--shadow)}.eyebrow{color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:11px}.hero h2{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:8px 0}.hero p{color:var(--muted);max-width:650px;margin:0}.hero-mark{font-size:64px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0 30px}.stat,.panel,.event-card{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:18px 20px}.stat span{color:var(--muted);font-size:13px}.stat strong{display:block;font-size:28px;margin-top:3px;color:var(--navy)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:32px 0 14px}.section-head h2{margin:0;font-size:22px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.events{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.event-card{overflow:hidden;cursor:pointer;transition:.2s}.event-card:hover{transform:translateY(-3px)}.event-banner{height:105px;display:grid;place-items:center;font-size:42px;background:linear-gradient(135deg,#dce6ff,#f1eaff)}.event-body{padding:17px}.tag{display:inline-block;background:var(--cyan);color:var(--blue);padding:4px 9px;border-radius:99px;font-size:11px;font-weight:800}.event-body h3{margin:9px 0 5px;font-size:17px}.event-body p{color:var(--muted);font-size:13px;margin:0 0 13px}.event-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.panel{padding:21px;margin:18px 0}.panel h3{margin:0 0 5px;font-size:17px}.sub{color:var(--muted);font-size:13px;margin:0 0 17px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:750;color:#344054}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d8deea;border-radius:9px;background:#fff;color:var(--ink);font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3157d51a}textarea{min-height:84px;resize:vertical}
+button{border:0;border-radius:9px;background:var(--blue);color:#fff;padding:10px 15px;font-weight:750;font-size:13px;cursor:pointer}button:hover{filter:brightness(.94)}button.secondary{background:#eef1f7;color:#344054}button.danger{background:#fff0f1;color:var(--red)}button.small{padding:7px 10px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.result{margin-top:11px;padding:10px 12px;border-radius:9px;background:#f0f4ff;color:#263d88;font-size:13px;min-height:39px;overflow-wrap:anywhere}.result:empty{display:none}.success{background:#eaf8f1;color:#116344}.error{background:#fff0f1;color:#a52e3b}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);font-size:13px}th{color:#667085;background:#f8f9fc;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.tool{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fcfdff}.tool h4{margin:0 0 10px;font-size:14px}.tool .field{margin-bottom:9px}.tool .actions{margin-top:8px}.tool .result{margin-bottom:0}
+.timer{font-size:36px;font-weight:850;letter-spacing:.04em;color:var(--navy);margin:7px 0}.footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
+@media(max-width:850px){.events{grid-template-columns:repeat(2,1fr)}.tools-grid{grid-template-columns:1fr}}@media(max-width:580px){header{padding:18px}.hero{padding:22px}.hero-mark{display:none}.stats{grid-template-columns:1fr}.events{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}main{padding:0 14px;margin:18px auto}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">✦</div><div><h1>Campus Event Manager</h1><p>University life, organised.</p></div></div>
+ <nav><a href="#events">Explore events</a><a href="#register">Register</a><a href="#participants">Participants</a><a href="#lab">JavaScript lab</a></nav>
+</header>
+<main>
+ <section class="hero"><div><div class="eyebrow">Campus life starts here</div><h2>Discover. Connect.<br>Make it happen.</h2><p>Explore university activities, reserve your place and keep track of campus registrations in one simple dashboard.</p></div><div class="hero-mark">🎓</div></section>
+ <section class="stats">
+  <div class="stat"><span>Available events</span><strong id="eventCount">5</strong></div>
+  <div class="stat"><span>Registered participants</span><strong id="participantCount">0</strong></div>
+  <div class="stat"><span>Registration revenue</span><strong id="revenue">€0.00</strong></div>
+ </section>
+ <div class="section-head" id="events"><div><h2>Upcoming events</h2><p>Choose an activity and register your interest.</p></div></div>
+ <section class="events" id="eventCards"></section>
+ <section class="panel" id="register">
+  <h3>Event registration</h3><p class="sub">Complete the form to add a participant to the register.</p>
+  <form id="registrationForm">
+   <div class="form-grid">
+    <div class="field"><label for="fullName">Full name</label><input id="fullName" name="name" required minlength="2" placeholder="e.g. Alex Johnson"></div>
+    <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" required placeholder="alex@example.com"></div>
+    <div class="field"><label for="mobile">Mobile number (10 digits)</label><input id="mobile" name="mobile" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="0123456789"></div>
+    <div class="field"><label for="category">Event category</label><select id="category" name="category" required><option value="">Select a category</option><option>Technology</option><option>Culture</option><option>Sports</option><option>Career</option><option>Academic</option></select></div>
+    <div class="field"><label for="eventChoice">Event</label><select id="eventChoice" name="event" required></select></div>
+    <div class="field"><label for="regDate">Registration date</label><input id="regDate" name="date" type="date" required></div>
+   </div>
+   <div class="actions"><button type="submit">Submit registration</button><button type="reset" class="secondary">Reset form</button></div>
+   <div class="result" id="formMessage" aria-live="polite"></div>
+  </form>
+ </section>
+ <section class="panel" id="participants">
+  <div class="section-head"><div><h3>Participant directory</h3><p>Submitted registrations appear here. Data is saved in this browser.</p></div><button class="secondary small" id="exportBtn">Export CSV</button></div>
+  <div class="table-wrap"><table><thead><tr><th>Participant ID</th><th>Name</th><th>Email</th><th>Mobile</th><th>Event</th><th>Category</th><th>Date</th></tr></thead><tbody id="participantRows"><tr><td colspan="7">No registrations yet.</td></tr></tbody></table></div>
+ </section>
+ <section id="lab">
+  <div class="section-head"><div><h2>JavaScript practical lab</h2><p>Interactive examples covering the 30 requirements in Set A.</p></div></div>
+  <div class="tools-grid">
+   <article class="tool"><h4>1–6 · String manipulation</h4>
+    <div class="field"><label>Event title</label><input id="strTitle" value="Campus Innovation Day"></div>
+    <div class="actions"><button class="small" onclick="reverseTitle()">Reverse title</button><button class="small secondary" onclick="extractChars()">First / middle / last</button></div><div class="result" id="strOut"></div>
+    <div class="field"><label>Event description / announcement</label><textarea id="strDesc">Join our exciting university technology festival with workshops, speakers and creative student projects.</textarea></div>
+    <div class="actions"><button class="small" onclick="longestWord()">Longest word</button><button class="small" onclick="upperText()">UPPERCASE</button><button class="small secondary" onclick="lowerText()">lowercase</button><button class="small secondary" onclick="analyseText()">Analyse text</button></div>
+    <div class="field"><label>Search keyword</label><input id="keyword" value="technology"></div><button class="small" onclick="searchKeyword()">Find keyword position</button><div class="result" id="descOut"></div>
+   </article>
+   <article class="tool"><h4>7–14 · Arrays and array methods</h4>
+    <p class="sub">Initial event array and live array operations.</p><div class="result" id="arrayOut"></div>
+    <div class="field"><label>Event name to find / remove</label><input id="arrayName" placeholder="Enter event name"></div>
+    <div class="actions"><button class="small" onclick="secondLast()">Second-last event</button><button class="small" onclick="findEvent()">Find position</button><button class="small danger" onclick="removeEvent()">Remove with splice</button></div>
+    <div class="field"><label>Insert event name</label><input id="insertName" placeholder="New event"><label>Position (0-based)</label><input id="insertPosition" type="number" min="0" value="1"></div><button class="small" onclick="insertEvent()">Insert with splice</button>
+    <div class="actions"><button class="small secondary" onclick="addFee()">Add €5 with map()</button><button class="small secondary" onclick="sortFees()">Sort fees low to high</button><button class="small secondary" onclick="popupEvents()">Enter 3 events (popups)</button></div><div class="result" id="arrayResult"></div>
+   </article>
+   <article class="tool"><h4>15–19 · Functions and calculations</h4>
+    <div class="form-grid"><div class="field"><label>First value</label><input id="calcA" type="number" value="20"></div><div class="field"><label>Second value</label><input id="calcB" type="number" value="5"></div></div>
+    <div class="actions"><button class="small" onclick="calculate('+')">Add</button><button class="small" onclick="calculate('-')">Subtract</button><button class="small" onclick="calculate('*')">Multiply</button><button class="small" onclick="calculate('/')">Divide</button></div>
+    <div class="form-grid"><div class="field"><label>Fee (€)</label><input id="fee" type="number" value="12"></div><div class="field"><label>Participants</label><input id="people" type="number" value="3"></div></div>
+    <div class="actions"><button class="small" onclick="totalCost()">Total cost</button><button class="small secondary" onclick="discount()">15% discount</button><button class="small secondary" onclick="capacityCheck()">Check capacity</button><button class="small secondary" onclick="averageFee()">Average fee</button></div><div class="result" id="calcOut"></div>
+   </article>
+   <article class="tool"><h4>20–23 · Input and validation</h4>
+    <div class="field"><label>Mobile validation</label><input id="mobileCheck" placeholder="10 digit mobile number"></div><button class="small" onclick="validateMobile()">Validate mobile</button>
+    <div class="field"><label>Participant ID (numbers only)</label><input id="participantId" placeholder="e.g. 2026001"></div><button class="small" onclick="validateId()">Validate ID</button>
+    <div class="field"><label>Email format</label><input id="emailCheck" placeholder="student@university.edu"></div><button class="small" onclick="validateEmail()">Validate email</button>
+    <div class="field"><label>Popup values (number or string)</label><p class="sub">The button asks for two values and detects their types.</p></div><button class="small" onclick="popupValues()">Enter two popup values</button><div class="result" id="validationOut"></div>
+   </article>
+   <article class="tool"><h4>27–28 · Event object and information card</h4>
+    <div class="result" id="objectOut"></div><p class="sub">Event object properties are rendered in this information card.</p>
+   </article>
+   <article class="tool"><h4>29 · Registration countdown timer</h4>
+    <p class="sub">A demonstration countdown (5 minutes).</p><div class="timer" id="timerDisplay">05:00</div><div class="actions"><button class="small" onclick="startTimer()">Start</button><button class="small secondary" onclick="pauseTimer()">Pause</button><button class="small danger" onclick="resetTimer()">Reset</button></div><div class="result" id="timerMessage"></div>
+   </article>
+  </div>
+  <article class="tool" style="margin-top:15px"><h4>30 · Double-click event card</h4><p class="sub">Double-click any event card above to change its background colour.</p></article>
+ </section>
+</main>
+<footer class="footer">Campus Event Manager · Web Technologies Practical Examination 2026/2027</footer>
+<script>
+"use strict";
+const initialEvents=[
+ {name:"Campus Innovation Day",category:"Technology",date:"2026-12-18",location:"Main Auditorium",seats:80,fee:12,icon:"💡",description:"A showcase of student ideas and emerging technology."},
+ {name:"International Culture Fest",category:"Culture",date:"2026-12-20",location:"University Square",seats:120,fee:8,icon:"🌍",description:"Celebrate cultures through food, music and art."},
+ {name:"Winter Sports Meet",category:"Sports",date:"2027-01-08",location:"Sports Centre",seats:60,fee:5,icon:"🏅",description:"A friendly day of university sports and teamwork."},
+ {name:"Career Networking Night",category:"Career",date:"2027-01-14",location:"Business Hall",seats:50,fee:15,icon:"🤝",description:"Meet employers, alumni and industry professionals."},
+ {name:"Research & Science Forum",category:"Academic",date:"2027-01-22",location:"Science Building",seats:90,fee:10,icon:"🔬",description:"Discover student research and academic projects."}
+];
+let events=initialEvents.map(e=>({...e})), fees=events.map(e=>e.fee);
+let participants=JSON.parse(localStorage.getItem("campusParticipants")||"[]");
+const $=id=>document.getElementById(id);
+function money(n){return "€"+Number(n).toFixed(2)}
+function save(){localStorage.setItem("campusParticipants",JSON.stringify(participants));renderParticipants()}
+function renderEvents(){
+ $("eventCount").textContent=events.length;
+ $("eventCards").innerHTML=events.map((e,i)=>`<article class="event-card" data-index="${i}" title="Double-click to change card colour"><div class="event-banner">${e.icon}</div><div class="event-body"><span class="tag">${e.category}</span><h3>${escapeHTML(e.name)}</h3><p>${escapeHTML(e.description)}</p><div class="event-meta"><span>📅 ${e.date}</span><strong>${money(e.fee)}</strong></div><div class="event-meta" style="margin-top:8px"><span>📍 ${escapeHTML(e.location)}</span><span>${e.seats} seats</span></div></div></article>`).join("");
+ document.querySelectorAll(".event-card").forEach(card=>card.addEventListener("dblclick",()=>{card.style.background=card.style.background?"":"#e4f7ed";card.style.borderColor="#16845b"}));
+ $("eventChoice").innerHTML='<option value="">Select an event</option>'+events.map(e=>`<option>${escapeHTML(e.name)}</option>`).join("");
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderParticipants(){
+ $("participantCount").textContent=participants.length;
+ $("revenue").textContent=money(participants.reduce((s,p)=>s+p.fee,0));
+ $("participantRows").innerHTML=participants.length?participants.map(p=>`<tr><td>${escapeHTML(p.id)}</td><td>${escapeHTML(p.name)}</td><td>${escapeHTML(p.email)}</td><td>${escapeHTML(p.mobile)}</td><td>${escapeHTML(p.event)}</td><td>${escapeHTML(p.category)}</td><td>${escapeHTML(p.date)}</td></tr>`).join(""):'<tr><td colspan="7">No registrations yet.</td></tr>';
+}
+$("regDate").value=new Date().toISOString().slice(0,10);
+$("registrationForm").addEventListener("submit",e=>{
+ e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());
+ if(!/^\d{10}$/.test(d.mobile))return message("formMessage","Mobile number must contain exactly 10 digits.","error");
+ const event=events.find(x=>x.name===d.event);if(!event)return message("formMessage","Please select a valid event.","error");
+ const occupied=participants.filter(p=>p.event===d.event).length;if(occupied>=event.seats)return message("formMessage","Sorry, this event has reached capacity.","error");
+ participants.push({id:String(Date.now()).slice(-8),...d,fee:event.fee});save();message("formMessage","Registration successful. Participant added to the table.","success");e.target.reset();$("regDate").value=new Date().toISOString().slice(0,10);
+});
+function message(id,text,type=""){const el=$(id);el.className="result "+type;el.textContent=text}
+function reverseTitle(){message("strOut",$("strTitle").value.split("").reverse().join(""))}
+function extractChars(){let s=$("strTitle").value;message("strOut",s?`First: ${s[0]} · Middle: ${s[Math.floor((s.length-1)/2)]} · Last: ${s[s.length-1]}`:"Enter an event title.")}
+function longestWord(){let words=$("strDesc").value.match(/\b[\w'-]+\b/g)||[];message("descOut","Longest word: "+(words.sort((a,b)=>b.length-a.length)[0]||"—"))}
+function upperText(){message("descOut",$("strDesc").value.toUpperCase())}
+function lowerText(){message("descOut",$("strDesc").value.toLowerCase())}
+function analyseText(){let s=$("strDesc").value;message("descOut",`Words: ${(s.trim().match(/\S+/g)||[]).length} · Characters: ${s.length} · Spaces: ${(s.match(/ /g)||[]).length}`)}
+function searchKeyword(){let p=$("strDesc").value.toLowerCase().indexOf($("keyword").value.toLowerCase());message("descOut",p<0?"Keyword not found.":"Keyword starts at index "+p)}
+let names=events.map(e=>e.name);
+function showArray(){ $("arrayOut").textContent="Events: "+names.map((n,i)=>`${i+1}. ${n}`).join(" | ")}
+function secondLast(){message("arrayResult",names.length>1?"Second-last event: "+names[names.length-2]:"There is no second-last event.")}
+function findEvent(){let i=names.indexOf($("arrayName").value);message("arrayResult",i<0?"Event not found.":"Event position (1-based): "+(i+1))}
+function removeEvent(){let i=names.indexOf($("arrayName").value);if(i<0)return message("arrayResult","Event not found.");names.splice(i,1);showArray();message("arrayResult","Cancelled event removed.")}
+function insertEvent(){let n=$("insertName").value.trim(),p=Number($("insertPosition").value);if(!n)return message("arrayResult","Enter an event name.");names.splice(Math.max(0,Math.min(p,names.length)),0,n);showArray();message("arrayResult","Event inserted.")}
+function addFee(){fees=fees.map(f=>f+5);message("arrayResult","Fees after adding €5: "+fees.map(money).join(", "))}
+function sortFees(){fees.sort((a,b)=>a-b);message("arrayResult","Sorted fees: "+fees.map(money).join(", "))}
+function popupEvents(){let a=[];for(let i=0;i<3;i++){let v=prompt(`Enter event ${i+1} of 3:`);if(v===null)return;a.push(v)}message("arrayResult","Final event entered: "+a[2])}
+function calculate(op){let a=Number($("calcA").value),b=Number($("calcB").value);if(op==="/"&&b===0)return message("calcOut","Cannot divide by zero.","error");let r={"+":a+b,"-":a-b,"*":a*b,"/":a/b}[op];message("calcOut",`Result: ${r}`)}
+function totalCost(){message("calcOut",`Total for ${$("people").value} participants: ${money(Number($("fee").value)*Number($("people").value))}`)}
+function discount(){let f=Number($("fee").value);message("calcOut",`15% discount: ${money(f*.15)} · Final fee: ${money(f*.85)}`)}
+function capacityCheck(){let e=events[0],count=participants.filter(p=>p.event===e.name).length;message("calcOut",count>=e.seats?"Event is full.":`${e.name}: ${e.seats-count} seats remaining.`)}
+function averageFee(){message("calcOut",`Average event fee: ${money(fees.reduce((a,b)=>a+b,0)/(fees.length||1))}`)}
+function validateMobile(){let v=$("mobileCheck").value;message("validationOut",/^\d{10}$/.test(v)?"Valid: exactly 10 digits.":"Invalid: enter exactly 10 digits.",/^\d{10}$/.test(v)?"success":"error")}
+function validateId(){let v=$("participantId").value,ok=/^\d+$/.test(v);message("validationOut",ok?"Valid numeric participant ID.":"Invalid: ID must contain numbers only.",ok?"success":"error")}
+function validateEmail(){let ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("emailCheck").value);message("validationOut",ok?"Email format is valid.":"Please enter a valid email address.",ok?"success":"error")}
+function popupValues(){let a=prompt("Enter first value:"),b=prompt("Enter second value:");if(a===null||b===null)return;let na=a.trim()!==""&&Number.isFinite(Number(a)),nb=b.trim()!==""&&Number.isFinite(Number(b));if(na&&nb)message("validationOut",`Numbers detected. Sum: ${Number(a)+Number(b)}, Difference: ${a-b}, Product: ${a*b}, Quotient: ${Number(b)===0?"undefined":a/b}`);else if(!na&&!nb)message("validationOut","Strings detected. Concatenation: "+a+b);else message("validationOut","Enter two numbers or two strings of the same type.","error")}
+const eventObject={eventName:"Campus Innovation Day",date:"2026-12-18",location:"Main Auditorium",availableSeats:80};
+$("objectOut").innerHTML=`<strong>${eventObject.eventName}</strong><p>📅 ${eventObject.date}<br>📍 ${eventObject.location}<br>🎟️ ${eventObject.availableSeats} available seats</p>`;
+let remaining=300,timer=null;
+function paintTimer(){$("timerDisplay").textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0")}
+function startTimer(){if(timer||remaining<=0)return;timer=setInterval(()=>{remaining--;paintTimer();if(remaining<=0){pauseTimer();message("timerMessage","Registration countdown completed.")}},1000);message("timerMessage","Countdown running.")}
+function pauseTimer(){if(timer){clearInterval(timer);timer=null}message("timerMessage","Countdown paused.")}
+function resetTimer(){pauseTimer();remaining=300;paintTimer();message("timerMessage","Timer reset to five minutes.")}
+$("exportBtn").addEventListener("click",()=>{let rows=[["ID","Name","Email","Mobile","Event","Category","Date"],...participants.map(p=>[p.id,p.name,p.email,p.mobile,p.event,p.category,p.date])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="campus-participants.csv";a.click();URL.revokeObjectURL(a.href)});
+renderEvents();renderParticipants();showArray();paintTimer();
+</script>
+</body></html>
